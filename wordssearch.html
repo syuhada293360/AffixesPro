@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Search Game</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #ffffff;
+    background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.5));
+    min-height: 100vh;
+    padding: 40px;
+    position: relative;
+}
+
+/* Background Video */
+.video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+.video-bg iframe {
+    width: 100vw;
+    height: 100vh;
+    border: none;
+    opacity: 0.25;
+}
+
+/* Main container */
+.container {
+    max-width: 1100px;
+    margin: auto;
+    text-align: center;
+    padding: 25px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 20px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    position: relative;
+}
+
+/* Title */
+h1 {
+    font-size: 52px;
+    margin-bottom: 25px;
+    font-weight: 700;
+    color: #ffe066;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
+}
+
+/* Flex layout */
+.game-area {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    align-items: flex-start;
+    margin-top: 20px;
+}
+
+/* Word list */
+#word-list {
+    width: 35%;
+    background: rgba(255, 255, 255, 0.25);
+    padding: 18px;
+    border-radius: 12px;
+}
+#word-list h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+#words-to-find {
+    list-style: none;
+    padding: 10px;
+}
+#words-to-find li {
+    margin: 7px;
+    padding: 8px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 8px;
+    color: #000;
+    font-weight: bold;
+}
+#words-to-find li.found {
+    background: #8ef6b8;
+    color: #004d00;
+    text-decoration: line-through;
+}
+
+/* Word Search Grid */
+#game-grid {
+    display: inline-grid;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.35);
+    padding: 18px;
+    border-radius: 15px;
+}
+.grid-cell {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: #000000;
+    background: rgba(255,255,255,0.9);
+    border: 1px solid rgba(0,0,0,0.4);
+    border-radius: 8px;
+    cursor: pointer;
+    user-select: none;
+    transition: 0.2s;
+}
+.grid-cell.selected {
+    background: #74c0fc;
+}
+.grid-cell.found {
+    background: #37d67a;
+    color: #004d00;
+}
+
+/* Buttons */
+.button-box {
+    margin-top: 30px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+button {
+    padding: 15px 35px;
+    font-size: 20px;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+#new-game-btn {
+    background: linear-gradient(45deg, #ff6b6b, #d62828);
+    color: #fff;
+}
+#exit-btn {
+    background: linear-gradient(45deg, #6c757d, #343a40);
+    color: #fff;
+}
+button:hover {
+    transform: scale(1.05);
+}
+
+/* Popup */
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(3px);
+}
+.popup-content {
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    width: 350px;
+}
+.popup-content p {
+    font-size: 22px;
+    color: #000;
+    margin-bottom: 20px;
+}
+#popup-close {
+    padding: 12px 25px;
+    font-size: 18px;
+    background: #28a745;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+}
+
+/* Decorative icons */
+.decorative-svg {
+    position: absolute;
+}
+</style>
+</head>
+
+<body>
+
+<div class="video-bg">
+<iframe src="https://www.youtube.com/embed/BvmHWTwqumw?autoplay=1&mute=1&controls=0&loop=1&playlist=BvmHWTwqumw"></iframe>
+</div>
+
+<!-- Icons -->
+<svg width="120" height="120" class="decorative-svg" style="top:30px;left:30px;">
+<circle cx="60" cy="60" r="50" fill="#00FFF5" opacity="0.7"></circle>
+<text x="60" y="75" text-anchor="middle" font-size="2.5em" fill="#BC13FE">🎲</text>
+</svg>
+
+<svg width="100" height="100" class="decorative-svg" style="bottom:40px;right:40px;">
+<rect x="10" y="10" width="80" height="80" rx="20" fill="#BC13FE" opacity="0.6"></rect>
+<text x="50" y="65" text-anchor="middle" font-size="2em" fill="#FFFACD">⭐</text>
+</svg>
+
+<!-- Game -->
+<div class="container">
+
+<h1>Permainan Cari Perkataan</h1>
+
+<div class="game-area">
+    <div id="word-list">
+        <h2>Cari perkataan:</h2>
+        <ul id="words-to-find"></ul>
+    </div>
+
+    <div id="game-grid"></div>
+</div>
+
+<div class="button-box">
+    <button id="new-game-btn">Permainan Baru</button>
+    <button id="exit-btn">Keluar</button>
+</div>
+</div>
+
+<!-- Popup Message -->
+<div id="popup" class="popup">
+  <div class="popup-content">
+    <p id="popup-text">Tahniah! Semua perkataan ditemui!</p>
+    <button id="popup-close">OK</button>
+  </div>
+</div>
+
+<script>
+const wordList = ['BERMAIN','LUKISAN','MAKANAN','SEKALI','MEMBACA','TERLIHAT'];
+const gridSize = 10;
+
+let selectedCells = [], foundWords = new Set(), startCell = null;
+
+function initGame() {
+    foundWords.clear();
+    selectedCells = [];
+    startCell = null;
+    const grid = createGrid();
+    displayGrid(grid);
+    displayWordList();
+}
+
+function createGrid() {
+    const grid = Array(gridSize).fill().map(()=>Array(gridSize).fill(''));
+    const dirs=[[0,1],[1,0],[1,1],[1,-1],[-1,1],[-1,-1],[0,-1],[-1,0]];
+
+    for (const w of wordList){
+        let ok=false,tries=0;
+        while(!ok&&tries<100){
+            const [dx,dy]=dirs[Math.floor(Math.random()*dirs.length)];
+            const L=w.length;
+            const x=Math.floor(Math.random()*(gridSize-(dx>0?L:0)));
+            const y=Math.floor(Math.random()*(gridSize-(dy>0?L:0)));
+            let c=true;
+            for(let i=0;i<L;i++){
+                const xx=x+dx*i,yy=y+dy*i;
+                if(xx<0||yy<0||xx>=gridSize||yy>=gridSize||(grid[xx][yy]&&grid[xx][yy]!==w[i])){c=false;break;}
+            }
+            if(c){for(let i=0;i<L;i++)grid[x+dx*i][y+dy*i]=w[i];ok=true;}
+            tries++;
+        }
+    }
+    for(let i=0;i<gridSize;i++)for(let j=0;j<gridSize;j++)
+        if(!grid[i][j])grid[i][j]=String.fromCharCode(65+Math.floor(Math.random()*26));
+    return grid;
+}
+
+function displayGrid(g) {
+    const el=document.getElementById("game-grid");
+    el.style.gridTemplateColumns=`repeat(${gridSize},50px)`;el.innerHTML='';
+    for(let i=0;i<gridSize;i++)for(let j=0;j<gridSize;j++){
+        const c=document.createElement("div");
+        c.className="grid-cell";c.textContent=g[i][j];
+        c.dataset.x=i;c.dataset.y=j;
+        c.onmousedown=startSel;c.onmouseover=moveSel;
+        el.appendChild(c);
+    }
+    document.onmouseup=endSel;
+}
+
+function displayWordList(){
+    const ul=document.getElementById("words-to-find");
+    ul.innerHTML='';wordList.forEach(w=>{
+        const li=document.createElement("li");li.textContent=w;
+        if(foundWords.has(w))li.classList.add("found");ul.appendChild(li);
+    });
+}
+
+function showPopup() {
+    document.getElementById("popup").style.display="flex";
+}
+function closePopup() {
+    document.getElementById("popup").style.display="none";
+}
+
+document.getElementById("popup-close").onclick = closePopup;
+
+function startSel(e){selectedCells=[e.target];startCell=e.target;e.target.classList.add("selected");}
+function moveSel(e){
+    if(!startCell||!selectedCells.length)return;
+    const sx=+startCell.dataset.x,sy=+startCell.dataset.y,cx=+e.target.dataset.x,cy=+e.target.dataset.y;
+    const dx=cx-sx,dy=cy-sy,dist=Math.max(Math.abs(dx),Math.abs(dy));
+    if(dist===0)return;
+    const stepX=dx===0?0:dx/Math.abs(dx),stepY=dy===0?0:dy/Math.abs(dy);
+    if(Math.abs(dx)!==Math.abs(dy)&&dx!==0&&dy!==0)return;
+    selectedCells.forEach(c=>c.classList.remove("selected"));selectedCells=[];
+    for(let i=0;i<=dist;i++){
+        const x=sx+stepX*i,y=sy+stepY*i;
+        const c=document.querySelector(`[data-x="${x}"][data-y="${y}"]`);
+        if(c){selectedCells.push(c);c.classList.add("selected");}
+    }
+}
+
+function endSel(){
+    if(selectedCells.length<2){selectedCells.forEach(c=>c.classList.remove("selected"));selectedCells=[];startCell=null;return;}
+    const w=selectedCells.map(c=>c.textContent).join(''),r=[...w].reverse().join('');
+    if(wordList.includes(w)||wordList.includes(r)){
+        foundWords.add(wordList.includes(w)?w:r);
+        selectedCells.forEach(c=>c.classList.add("found"));displayWordList();
+        if(foundWords.size===wordList.length) showPopup();
+    }
+    selectedCells.forEach(c=>c.classList.remove("selected"));selectedCells=[];startCell=null;
+}
+
+/* Buttons */
+document.getElementById("new-game-btn").onclick=initGame;
+document.getElementById("exit-btn").onclick=()=>window.location.href="index.html";
+
+initGame();
+</script>
+
+</body>
+</html>

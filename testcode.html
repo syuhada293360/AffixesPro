@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AffixesPro - Pembelajaran Interaktif</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Bungee&family=Poppins:wght@700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&display=swap" rel="stylesheet" />
+
+<style>
+:root {
+    --main-bg: linear-gradient(135deg, #240046 0%, #00FFF5 100%);
+    --accent: #00FFF5;
+    --accent2: #BC13FE;
+    --accent3: #240046;
+    --section-bg: #f3f7fa;
+    --title-font: 'Bungee', cursive;
+    --body-font: 'Fredoka', Arial, sans-serif;
+    --subtopic-font: 'Abril Fatface', cursive;
+}
+
+body {
+    margin: 0;
+    font-family: var(--body-font);
+    background: var(--main-bg);
+    color: var(--accent3);
+}
+
+/* NAVIGATION */
+.navbar {
+    background: linear-gradient(90deg, var(--accent3), var(--accent2));
+    padding: 22px 44px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom-left-radius: 36px;
+    border-bottom-right-radius: 36px;
+}
+
+.logo {
+    font-family: 'Poppins';
+    font-size: 3rem;
+    font-weight: 700;
+    color: #FF00A8;
+    text-shadow: 2px 2px 0 #FFD400, 4px 4px 10px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+}
+
+.logo span {
+    margin-left: 8px;
+    font-size: 1.2em;
+}
+
+.navbar nav a {
+    color: var(--accent2);
+    margin-left: 25px;
+    padding: 10px 20px;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    background: var(--accent);
+    color: var(--accent3);
+}
+
+/* HERO */
+.hero {
+    position: relative;
+    overflow: hidden;
+    max-width: 900px;
+    margin: 50px auto 0;
+    padding: 60px 30px;
+    border-radius: 40px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(4px);
+    z-index: 1;
+}
+
+/* VIDEO BACKGROUND (HERO) */
+.video-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.video-bg video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Full-screen background video */
+.bg-video {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+/* Slight dark overlay above video for readability */
+.bg-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(8,8,20,0.45);
+    z-index: -1;
+}
+
+/* HERO ICONS */
+.hero-icons {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.hero-icons span {
+    font-size: 2.4em;
+    background: var(--accent);
+    padding: 18px;
+    border-radius: 50%;
+}
+
+.hero h1 {
+    font-family: var(--title-font);
+    font-size: 2.9em;
+    color: #0d277e; /* ungu cerah */
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 8px rgba(255,255,255,0.5);
+}
+
+.hero p {
+    font-size: 1.3em;
+    margin-bottom: 35px;
+}
+
+/* CTA BUTTON */
+.hero-btn-container {
+    display: flex;
+    justify-content: center;
+}
+
+.cta-btn {
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    padding: 18px 50px;
+    border-radius: 40px;
+    font-size: 1.3em;
+    border: none;
+    cursor: pointer;
+    font-family: var(--title-font);
+    transition: 0.3s;
+}
+
+.cta-btn:hover {
+    transform: scale(1.07);
+}
+
+/* VIDEO SECTION */
+.edu-video {
+    position: relative;
+    overflow: hidden;
+    max-width: 900px;
+    margin: 40px auto;
+    background: rgba(96, 36, 160, 0.7); /* translucent purple overlay */
+    padding: 30px;
+    text-align: center;
+    border-radius: 32px;
+    box-shadow: 0 6px 18px rgba(18, 2, 24, 0.15);
+    z-index: 1;
+}
+
+.edu-video .video-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.edu-video .video-bg video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7);
+}
+
+.video-slider {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+}
+
+.video-slide {
+    background: rgba(255, 255, 255, 0.8);
+    min-width: 260px;
+    border-radius: 16px;
+    padding: 10px;
+    backdrop-filter: blur(4px);
+}
+
+.video-slide iframe {
+    width: 100%;
+    height: 150px;
+    border-radius: 12px;
+}
+
+/* Subtopic headings use Abril Fatface for a creative display */
+.edu-video h2 {
+    font-family: var(--subtopic-font);
+    font-size: 2.05em;
+    color: #e9e8de;
+    margin-bottom: 18px;
+}
+
+.feature-card h3 {
+    font-family: var(--subtopic-font);
+    font-size: 1.15em;
+    color: var(--accent2);
+    margin-bottom: 12px;
+}
+
+/* CREATIVE BOX WITH BACKGROUND VIDEO */
+.creative-box {
+    position: relative;
+    max-width: 960px;
+    margin: 60px auto 40px;
+    padding: 40px 30px;
+    border-radius: 28px;
+    box-shadow: 0 10px 25px rgba(188, 19, 254, 0.3);
+    text-align: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 248, 255, 0.95) 100%);
+    border: 2px solid rgba(188, 19, 254, 0.2);
+    z-index: 1;
+}
+
+/* GAMES SECTION */
+.features {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.feature-card {
+    background: linear-gradient(135deg, rgba(188, 19, 254, 0.12) 0%, rgba(0, 255, 245, 0.12) 100%);
+    flex: 0 1 calc(33.333% - 17px);
+    min-width: 260px;
+    max-width: 320px;
+    padding: 30px;
+    text-align: center;
+    border-radius: 20px;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--accent3);
+    font-family: var(--body-font);
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(188, 19, 254, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid rgba(188, 19, 254, 0.15);
+}
+
+.feature-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(188, 19, 254, 0.3);
+    border-color: rgba(188, 19, 254, 0.3);
+}
+
+.feature-card span {
+    font-size: 2.8em;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.feature-card h3 {
+    font-family: var(--subtopic-font);
+    font-size: 1.2em;
+    color: var(--accent2);
+    margin: 10px 0 15px 0;
+    font-weight: 700;
+}
+
+/* Game buttons inside cards */
+.game-btn {
+    margin-top: 15px;
+    padding: 12px 28px;
+    font-size: 1em;
+    font-family: var(--body-font);
+    font-weight: 700;
+    border-radius: 25px;
+    border: none;
+    background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.game-btn:hover {
+    background: linear-gradient(135deg, #991B1B 0%, #DC2626 100%);
+    transform: scale(1.08);
+    box-shadow: 0 6px 18px rgba(220, 38, 38, 0.6);
+}
+
+.game-btn:active {
+    transform: scale(0.98);
+    box-shadow: 0 3px 8px rgba(220, 38, 38, 0.4);
+}
+
+/* FLIPBOOK SECTION */
+.flipbook-container {
+    position: relative;
+    max-width: 950px;
+    margin: 60px auto;
+    padding: 0 20px;
+    z-index: 1;
+}
+
+.flipbook {
+    position: relative;
+    padding: 45px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(243, 247, 250, 0.96) 100%);
+    border-radius: 36px;
+    box-shadow: 0 15px 50px rgba(188, 19, 254, 0.25), 0 0 30px rgba(0, 255, 245, 0.08);
+    border: 2px solid rgba(188, 19, 254, 0.35);
+    min-height: 450px;
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+}
+
+.flipbook::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -40%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(188, 19, 254, 0.06) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.flipbook::after {
+    content: '';
+    position: absolute;
+    bottom: -35%;
+    left: -35%;
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, rgba(0, 255, 245, 0.06) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.flipbook-page {
+    position: relative;
+    z-index: 2;
+    display: none;
+    padding: 35px;
+    background: linear-gradient(180deg, rgba(0, 255, 245, 0.08) 0%, rgba(188, 19, 254, 0.08) 100%);
+    border-radius: 24px;
+    border: 1px solid rgba(188, 19, 254, 0.25);
+    margin-bottom: 0;
+    animation: slideIn 0.5s ease-out;
+}
+
+.flipbook-page.active {
+    display: block;
+    animation: fadeIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.flipbook-page h2 {
+    font-family: 'Abril Fatface', cursive;
+    color: #240046;
+    font-size: 2em;
+    margin: 0 0 25px 0;
+    letter-spacing: 0.5px;
+}
+
+.flipbook-page h3 {
+    font-family: 'Poppins', sans-serif;
+    color: #240046;
+    font-size: 1.3em;
+    font-weight: 700;
+    margin: 25px 0 15px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.flipbook-page h3::before {
+    content: '✨';
+    font-size: 1.2em;
+}
+
+.flipbook-page p {
+    font-size: 1.1em;
+    color: #000;
+    line-height: 1.8;
+    margin-bottom: 15px;
+    letter-spacing: 0.3px;
+    font-family: 'Fredoka', Arial, sans-serif;
+}
+
+.flipbook-page ul {
+    color: #000;
+    font-size: 1.08em;
+    line-height: 1.9;
+    padding-left: 20px;
+    font-family: 'Fredoka', Arial, sans-serif;
+}
+
+.flipbook-page li {
+    margin-bottom: 12px;
+    padding-left: 10px;
+    border-left: 3px solid var(--accent);
+    padding-left: 15px;
+    transition: all 0.3s ease;
+    color: #000;
+}
+
+.flipbook-page li:hover {
+    border-left-color: var(--accent2);
+    transform: translateX(5px);
+}
+
+/* Flipbook Navigation */
+.flipbook-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 40px;
+    padding-top: 30px;
+    gap: 25px;
+    border-top: 2px solid rgba(188, 19, 254, 0.2);
+    flex-wrap: wrap;
+}
+
+.flipbook-btn {
+    background: linear-gradient(135deg, var(--accent2) 0%, #9D00FF 100%);
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 16px;
+    font-family: var(--body-font);
+    font-weight: 700;
+    font-size: 1.05em;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 6px 20px rgba(188, 19, 254, 0.35);
+    position: relative;
+    overflow: hidden;
+    text-transform: capitalize;
+}
+
+.flipbook-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: left 0.3s ease;
+}
+
+.flipbook-btn:hover:not(:disabled)::before {
+    left: 100%;
+}
+
+.flipbook-btn:hover:not(:disabled) {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(188, 19, 254, 0.5);
+}
+
+.flipbook-btn:active:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.flipbook-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    background: linear-gradient(135deg, #ccc 0%, #aaa 100%);
+    box-shadow: none;
+    transform: none;
+}
+
+.flipbook-page-indicator {
+    font-family: var(--subtopic-font);
+    color: white;
+    background: linear-gradient(135deg, var(--accent2) 0%, #9D00FF 100%);
+    font-size: 1.15em;
+    font-weight: 700;
+    padding: 12px 24px;
+    border-radius: 14px;
+    min-width: 100px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(188, 19, 254, 0.3);
+    letter-spacing: 0.5px;
+}
+
+/* FOOTER */
+.footer {
+    background: linear-gradient(90deg, var(--accent3), var(--accent2));
+    text-align: center;
+    padding: 40px 25px;
+    color: var(--accent);
+    border-top-left-radius: 35px;
+    border-top-right-radius: 35px;
+    position: relative;
+    z-index: 1;
+}
+
+.footer h3 {
+    font-family: var(--title-font);
+    font-size: 1.5em;
+    color: white;
+    margin: 0 0 20px 0;
+    letter-spacing: 0.5px;
+}
+
+.footer-reviews {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.review-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.review-icon {
+    font-size: 3em;
+    display: inline-block;
+    animation: bounce-icon 2s ease-in-out infinite;
+}
+
+.review-item:hover .review-icon {
+    transform: scale(1.2) rotate(10deg);
+    animation: none;
+}
+
+@keyframes bounce-icon {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.review-label {
+    font-size: 0.9em;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+    font-family: var(--body-font);
+}
+
+.footer-info {
+    margin-top: 20px;
+    font-size: 1em;
+    color: rgba(255, 255, 255, 0.85);
+}
+</style>
+</head>
+
+<body>
+        <video class="bg-video" autoplay muted loop playsinline>
+        <source src="classroom.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+    </video>
+    <div class="bg-overlay"></div>
+
+<div class="navbar">
+    <div class="logo">AffixesPro<span>📚</span></div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#video">Video</a>
+        <a href="#games">Permainan</a>
+        
+    </nav>
+</div>
+
+<section id="home" class="hero">
+        <div class="hero-icons">
+        <span>🧩</span><span>🎨</span><span>📚</span><span>🦉</span>
+    </div>
+
+    <h1>Laman Web Pembelajaran Interaktif Pengimbuhan Kata Tahap 1</h1>
+    <p>Jom belajar imbuhan awalan dan akhiran dengan permainan yang menyeronokkan!</p>
+
+    <div class="hero-btn-container">
+        <a href="#games"><button class="cta-btn">MARI MULAKAN!</button></a>
+    </div>
+</section>
+
+<div class="flipbook-container">
+    <div class="flipbook">
+                <div class="flipbook-page active">
+            <h2>📋 Apa Itu Pengimbuhan Kata?</h2>
+            <p>Pengimbuhan kata adalah proses menambahkan <strong>awalan</strong> atau <strong>akhiran</strong> kepada kata asas (kata root) untuk mengubah makna atau bentuk tatabahasa.</p>
+            <h3>Jenis-Jenis Imbuhan:</h3>
+            <ul>
+                <li><strong>Imbuhan Awalan:</strong> Imbuhan yang ditambahkan di awal kata (contoh: me-, di-, ter-, pe-)</li>
+                <li><strong>Imbuhan Akhiran (Sufiks):</strong> Imbuhan yang ditambahkan di akhir kata (contoh: -kan, -i, -lah, -nya)</li>
+                <li><strong>Imbuhan Apitan:</strong> Imbuhan yang ditambah pada bahagian awal dan akhir kata dasar secara serentak. (contoh: men-..._kan)</li>
+                <li><strong>Imbuhan Sisipan:</strong> Imbuhan yang disisipkan di tengah kata (contoh: -em-, -er-)</li>
+            </ul>
+            <p style="margin-top: 15px; font-style: italic; color: #666;">💡 Petua: Dengan memahami imbuhan, anda dapat memahami ribuan perkataan baru!</p>
+        </div>
+
+                <div class="flipbook-page">
+            <h2>🔤 Contoh Imbuhan Awalan </h2>
+            <h3>Awalan me-:</h3>
+            <ul>
+                <li><strong>membaca</strong> = me- + baca (membaca buku)</li>
+                <li><strong>menulis</strong> = me- + tulis (menulis surat)</li>
+                <li><strong>memukul</strong> = me- + pukul (memukul bola)</li>
+            </ul>
+            <h3>Awalan di-:</h3>
+            <ul>
+                <li><strong>dibaca</strong> = di- + baca (buku dibaca murid)</li>
+                <li><strong>ditunjuk</strong> = di- + tunjuk (dia ditunjuk guru)</li>
+            </ul>
+            <h3>Awalan ter-:</h3>
+            <ul>
+                <li><strong>terbang</strong> = ter- + bang (burung terbang)</li>
+                <li><strong>terlalu</strong> = ter- + lalu (sudah terlalu lambat)</li>
+            </ul>
+        </div>
+
+                <div class="flipbook-page">
+            <h2>✏️ Contoh Imbuhan Akhiran  </h2>
+            <h3>Akhiran -kan:</h3>
+            <ul>
+                <li><strong>berikan</strong> = beri + -kan (berikan saya buku itu)</li>
+                <li><strong>bukakan</strong> = buka + -kan (bukakan pintu)</li>
+            </ul>
+            <h3>Akhiran -i:</h3>
+            <ul>
+                <li><strong>mulai</strong> = mula + -i </li>
+                <li><strong>jauhi</strong> = jauh + -i </li>
+            </ul>
+            <h3>Akhiran -lah dan -nya:</h3>
+            <ul>
+                <li><strong>pergilah</strong> = pergi + -lah (pergilah sekarang)</li>
+                <li><strong>bukunya</strong> = buku + -nya (bukunya sangat tebal)</li>
+            </ul>
+
+            <h2>✏️ Contoh Imbuhan Apitan</h2>
+            <h3>Apitan meN-...-kan:</h3>
+            <ul>
+                <li><strong>melibatkan</strong> = me- + libat + -kan </li>
+                <li><strong>menyiapkan</strong> = meN- + siap + -kan </li>
+                <li><strong>memperkatakan</strong> = memper- + kata + -kan (bukakan pintu)</li>
+            </ul>
+            
+        </div>
+
+                <div class="flipbook-page">
+            <h2>🎯 Tips</h2>
+            <h3>Cara Belajar Imbuhan:</h3>
+            <ul>
+                <li>🎓 <strong>Kenal pasti:</strong> Kenal pasti bentuk imbuhan bagi setiap perkataan</li>
+                <li>📝 <strong>Menulis contoh:</strong> Buat ayat menggunakan kata berimbuhan</li>
+                <li>🗣️ <strong>Sebutan:</strong> Praktiskan perkataan yang berimbuhan</li>
+                <li>🔄 <strong>Latihan:</strong> Mempelbagaikan latihan Pengukuhan Berterusan</li>
+            </ul>
+            <h3>Kelebihan Mempelajari Imbuhan:</h3>
+            <ul>
+                <li>✅ Menguasai struktur bahasa Melayu dengan luas.</li>
+                <li>✅ Menulis dan membentuk perkataan berimbuhan dengan tepat.</li>
+                <li>✅ Meningkatkan kosa kata bahasa Melayu</li>
+            </ul>
+        </div>
+
+                <div class="flipbook-controls">
+            <button class="flipbook-btn" id="prevBtn" onclick="prevPage()">← Sebelumnya</button>
+            <div class="flipbook-page-indicator">
+                <span id="pageNum">1</span> / 4
+            </div>
+            <button class="flipbook-btn" id="nextBtn" onclick="nextPage()">Seterusnya →</button>
+        </div>
+    </div>
+</div>
+
+<section id="video" class="edu-video">
+        <h2 style="font-family:var(--title-font);color:#e9e8de;font-size:2em;margin-bottom:18px;text-shadow:2px 2px 10px #000;">Video PEMBELAJARAN IMBUHAN AWAL DAN AKHIRAN</h2>
+    <p style="font-size:1.15em;color:#fff;margin-bottom:24px;font-family:var(--body-font);text-shadow:1px 1px 6px rgba(0,0,0,0.5);">Apakah itu pengimbuhan kata?</p>
+
+    <div class="video-slider">
+        <div class="video-slide">
+            <iframe src="https://www.youtube.com/embed/uCKZT_3HZpI" title="Educational Video 1" frameborder="0" allowfullscreen></iframe>
+            <div style="font-size:1em;color:#333;margin-top:8px;font-family:var(--body-font);">Nota ringkas Imbuhan</div>
+        </div>
+        <div class="video-slide">
+            <iframe src="https://www.youtube.com/embed/5BdZetgbQgI" title="Educational Video 2" frameborder="0" allowfullscreen></iframe>
+            <div style="font-size:1em;color:#333;margin-top:8px;font-family:var(--body-font);">Imbuhan Awalan?</div>
+        </div>
+        <div class="video-slide">
+            <iframe src="https://www.youtube.com/embed/QoxaN7yDjlc" title="Educational Video 3" frameborder="0" allowfullscreen></iframe>
+            <div style="font-size:1em;color:#333;margin-top:8px;font-family:var(--body-font);">Imbuhan Akhiran?</div>
+        </div>
+        <div class="video-slide">
+            <iframe src="https://www.youtube.com/embed/Fjbg8VDTa7k" title="Educational Video 4" frameborder="0" allowfullscreen></iframe>
+            <div style="font-size:1em;color:#333;margin-top:8px;font-family:var(--body-font);">Kata Kerja Imbuhan</div>
+        </div>
+    </div>
+
+    <div style="font-size:0.95em;color:#fff;margin-top:8px;font-family:var(--body-font);text-shadow:1px 1px 6px rgba(0,0,0,0.6);">
+    Leret ke kiri dan kanan untuk menonton lebih banyak video.
+    </div>
+</section>
+
+<section class="creative-box" id="games">
+    <h1 style="font-family: var(--title-font); font-size: 2.8em; color: var(--accent2); margin: 0 0 30px 0; text-shadow: 2px 2px 8px rgba(188, 19, 254, 0.3);">🎮 PERMAINAN KUIZ</h1>
+    <div class="features">
+        <a href="fillintheblank.html" class="feature-card">
+            <span>🔤</span>
+            <h3>KUIZ 1: ISI TEMPAT KOSONG</h3>
+            <button class="game-btn">MARI MULAKAN!</button>
+        </a>
+        <a href="jigsawgame.html" class="feature-card">
+            <span>🧩</span>
+            <h3>KUIZ 2: PERMAINAN PUZZLE</h3>
+            <button class="game-btn">MARI MULAKAN!</button>
+        </a>
+        <a href="wordssearch.html" class="feature-card">
+            <span>🔍</span>
+            <h3>KUIZ 3: JOM CARI PERKATAAN</h3>
+            <button class="game-btn">MARI MULAKAN!</button>
+        </a>
+
+                <a href="spinthewheel.html" class="feature-card">
+            <span>🎡</span>
+            <h3>KUIZ 4: PUTARAN RODA KATA</h3>
+            <button class="game-btn">MARI MULAKAN!</button>
+        </a>
+    </div>
+</section>
+
+<footer id="contact" class="footer">
+    <h3>📬 Maklum Balas Pengguna</h3>
+    
+    <div class="footer-reviews">
+        <div class="review-item">
+            <div class="review-icon">⭐</div>
+            <div class="review-label">Rating Sempurna</div>
+        </div>
+        <div class="review-item">
+            <div class="review-icon">😊</div>
+            <div class="review-label">Kepuasan Pengguna</div>
+        </div>
+        <div class="review-item">
+            <div class="review-icon">💬</div>
+            <div class="review-label">Ulasan & Cadangan</div>
+        </div>
+        <div class="review-item">
+            <div class="review-icon">🎯</div>
+            <div class="review-label">Pencapaian Pelajar</div>
+        </div>
+    </div>
+    
+    <div class="footer-info">
+        AffixesPro.COM | 2025 | Pembelajaran Interaktif Imbuhan Kata
+    </div>
+</footer>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 4;
+
+        function showPage(pageNum) {
+            const pages = document.querySelectorAll('.flipbook-page');
+            pages.forEach(page => page.classList.remove('active'));
+            pages[pageNum - 1].classList.add('active');
+            document.getElementById('pageNum').textContent = pageNum;
+            
+            // Update button states
+            document.getElementById('prevBtn').disabled = pageNum === 1;
+            document.getElementById('nextBtn').disabled = pageNum === totalPages;
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+                showPage(currentPage);
+            }
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                showPage(currentPage);
+            }
+        }
+
+        // Initialize
+        showPage(1);
+    </script>
+</body>
+</html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Spin the Wheel - Imbuhan Kata</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@900&display=swap');
+    :root{--bg:linear-gradient(135deg,#fef5f8,#f0f8ff);--card:#ffffff;--accent:#ff6b9d;--accent2:#c924b6}
+    body{font-family:Inter,Segoe UI,Arial,sans-serif;margin:0;padding:24px;display:flex;flex-direction:column;align-items:center;gap:14px;color:#1a1a2e;min-height:100vh;position:relative;overflow-x:hidden}
+    /* Background video */
+    #bgVideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:brightness(0.7) contrast(1.05)}
+    .bg-overlay{position:fixed;inset:0;background:rgba(10,10,10,0.25);z-index:-1}
+    h1{margin:0;background:linear-gradient(135deg,#c924b6,#ff006e);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-size:2.2em}
+    
+    
+    .title-sub{display:block;font-size:13px;color:rgba(11,61,145,0.9);margin-top:6px;font-weight:600;opacity:0.95}
+    .wrap{display:flex;flex-direction:row;gap:28px;align-items:flex-start;justify-content:center;width:100%}
+    .wheel-wrap{width:380px;height:380px;position:relative;filter:drop-shadow(0 15px 30px rgba(201,36,182,0.25));margin:0 auto}
+    .wheel{width:100%;height:100%;border-radius:50%;overflow:hidden;border:10px solid #ffffff;box-shadow:inset 0 0 30px rgba(0,0,0,0.1),0 0 50px rgba(201,36,182,0.3),0 10px 30px rgba(0,0,0,0.15);transition:transform 4s cubic-bezier(.1,.75,.35,1);position:relative}
+    
+    /* Smart title style with emoji - More creative and white font */
+.title-smart {
+    display: inline; /* Changed to inline for fixed size fitting the title content */
+    padding: 8px 12px; /* Reduced padding for tighter fit */
+    border-radius: 14px;
+    background: linear-gradient(135deg, #8e2de2, #4a00e0, #ff6b6b, #f093fb); /* Static vibrant gradient (no animation) */
+    backdrop-filter: blur(4px);
+    box-shadow: 0 12px 40px rgba(13,71,161,0.2), inset 0 1px 0 rgba(255,255,255,0.3), 0 0 20px rgba(142,45,226,0.5); /* Enhanced shadow with glow */
+    font-weight: 800;
+    font-size: 30px; /* Larger font size */
+    letter-spacing: 0.2px;
+    color: #ffffff; /* White font color */
+    font-family: 'Merriweather', serif;
+    text-transform: none;
+    border: 2px solid rgba(255,255,255,0.3); /* Subtle white border */
+    position: relative;
+    transition: transform 0.3s ease; /* Kept hover effect for slight tilt */
+}
+.title-smart:hover {
+    transform: rotate(1deg); /* Slight tilt on hover for fun */
+}
+
+.title-smart .accent {
+    background: none;
+    -webkit-background-clip: initial;
+    background-clip: initial;
+    -webkit-text-fill-color: initial;
+    color: rgba(255,255,255,0.9); /* White with slight opacity for accent */
+    padding-right: 8px;
+}
+/* Keyframes for gradient animation */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+/* Updated Wrap CSS */
+    .wrap {
+            display: flex;
+            flex-direction: row;
+            gap: 8px; /* Reduced gap for tighter spacing */
+            align-items: left;
+            justify-content: left; /* Align to the left */
+            width: 100%;
+            padding: 20px;
+        }
+
+        /* Updated Card CSS */
+        .card {
+            background: white;
+            padding: 14px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            width: 360px;
+            margin: auto; /* Pushes the card more to the right */
+        }
+    /* Pie segments */
+    .segment{width:100%;height:100%;position:absolute;top:0;left:0;clip-path:polygon(50% 50%,50% 0%,100% 0%);transform-origin:50% 50%;display:flex;align-items:center;justify-content:center}
+    .segment-text{position:absolute;width:100%;height:100%;display:flex;align-items:flex-start;justify-content:center;padding-top:20px;font-weight:800;color:white;text-shadow:0 2px 6px rgba(0,0,0,0.4);font-size:12px;text-align:center;width:80px;word-wrap:break-word;word-break:break-word}
+    /* Color gradients for segments */
+    .s0{background:linear-gradient(135deg,#ff006e,#ff5fab)}
+    .s1{background:linear-gradient(135deg,#ff006e,#c924b6)}
+    .s2{background:linear-gradient(135deg,#c924b6,#8a2be2)}
+    .s3{background:linear-gradient(135deg,#8a2be2,#4169e1)}
+    .s4{background:linear-gradient(135deg,#4169e1,#1e90ff)}
+    .s5{background:linear-gradient(135deg,#1e90ff,#00bfff)}
+    .s6{background:linear-gradient(135deg,#00bfff,#00d9ff)}
+    .s7{background:linear-gradient(135deg,#00d9ff,#00ffaa)}
+    .s8{background:linear-gradient(135deg,#00ffaa,#7fff00)}
+    .s9{background:linear-gradient(135deg,#7fff00,#ffff00)}
+    .s10{background:linear-gradient(135deg,#ffff00,#ffa500)}
+    .s11{background:linear-gradient(135deg,#ffa500,#ff8c00)}
+    .s12{background:linear-gradient(135deg,#ff8c00,#ff6347)}
+    .s13{background:linear-gradient(135deg,#ff6347,#dc143c)}
+    .s14{background:linear-gradient(135deg,#dc143c,#ff1493)}
+    .s15{background:linear-gradient(135deg,#ff1493,#ff006e)}
+    .s16{background:linear-gradient(135deg,#ff006e,#ff5fab)}
+    .s17{background:linear-gradient(135deg,#ff5fab,#c924b6)}
+    .s18{background:linear-gradient(135deg,#c924b6,#8a2be2)}
+    .s19{background:linear-gradient(135deg,#8a2be2,#4169e1)}
+    .s20{background:linear-gradient(135deg,#4169e1,#1e90ff)}
+    .s21{background:linear-gradient(135deg,#1e90ff,#00bfff)}
+    .s22{background:linear-gradient(135deg,#00bfff,#00d9ff)}
+    .s23{background:linear-gradient(135deg,#00d9ff,#00ffaa)}
+    .s24{background:linear-gradient(135deg,#00ffaa,#7fff00)}
+    .s25{background:linear-gradient(135deg,#7fff00,#ffff00)}
+    .s26{background:linear-gradient(135deg,#ffff00,#ffa500)}
+    .s27{background:linear-gradient(135deg,#ffa500,#ff8c00)}
+    .s28{background:linear-gradient(135deg,#ff8c00,#ff6347)}
+    .s29{background:linear-gradient(135deg,#ff6347,#dc143c)}
+    .center{position:absolute;inset:calc(50% - 65px);width:130px;height:130px;border-radius:50%;background:white;display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:0 8px 24px rgba(201,36,182,0.2);z-index:10}
+    .pointer{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:32px;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.2))}
+    .controls{display:flex;flex-direction:column;gap:10px;align-items:center}
+    button{background:linear-gradient(135deg,#dc143c,#ff0000);color:#fff;border:none;padding:14px 24px;border-radius:50%;cursor:pointer;font-weight:700;font-size:18px;transition:transform 0.2s,box-shadow 0.2s;box-shadow:0 6px 16px rgba(220,20,60,0.4);width:70px;height:70px;display:flex;align-items:center;justify-content:center}
+    button:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(220,20,60,0.5)}
+    button:active{transform:translateY(0)}
+    .card{background:white;padding:14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.08);width:360px}
+    .btn-row{display:flex;gap:12px;align-items:center;margin-top:12px}
+    .exit{background:linear-gradient(135deg,#666,#444);color:#fff;border:none;padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:900;font-size:15px;box-shadow:0 6px 12px rgba(0,0,0,0.18);height:48px}
+    .exit{width:120px;height:70px;border-radius:8px;transition:opacity 0.2s,box-shadow 0.2s}
+    /* Keep SPIN square shape */
+    #spinBtn{width:120px;height:70px;border-radius:8px;transition:opacity 0.2s,box-shadow 0.2s}
+    #spinBtn:disabled{opacity:0.5;cursor:not-allowed}
+    .question{font-weight:700;margin-bottom:8px;font-size:15px;color:#1a1a2e}
+    .question-hint{font-size:13px;color:#888;margin-bottom:6px}
+    .options{display:flex;flex-direction:column;gap:8px}
+    .opt{background:linear-gradient(135deg,#f5f5f5,#e8e8e8);border:2px solid #ddd;padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:600;transition:all 0.2s}
+    .opt:hover{background:linear-gradient(135deg,#ececec,#d8d8d8);border-color:#c924b6}
+    .opt.correct{background:linear-gradient(135deg,#00ff88,#00dd88);border-color:#00bb00;color:#1a1a2e}
+    .opt.wrong{background:linear-gradient(135deg,#ff6b6b,#ff5252);border-color:#ff0000;color:white}
+    .scorebar{margin-top:10px;font-weight:700;color:var(--accent2);font-size:14px}
+    .small{font-size:13px;color:#666}
+    /* Popup mark styling */
+    .popup-mark{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:120px;font-weight:bold;opacity:0;pointer-events:none;z-index:100;animation:popupFadeIn 0.5s ease-out forwards}
+    .popup-mark.correct{color:#00dd88;text-shadow:0 0 20px rgba(0,221,136,0.6)}
+    .popup-mark.wrong{color:#ff5252;text-shadow:0 0 20px rgba(255,82,82,0.6)}
+    /* Derived word popup shown after spin */
+    .popup-word{position:fixed;top:35%;left:50%;transform:translate(-50%,-50%);font-size:48px;font-weight:900;opacity:0;pointer-events:none;z-index:90;color:#fff;padding:12px 20px;border-radius:10px;background:rgba(0,0,0,0.45);backdrop-filter:blur(4px);animation:popupWord 1.2s ease-out forwards}
+    @keyframes popupWord{0%{opacity:0;transform:translate(-50%,-50%) scale(0.6)};30%{opacity:1;transform:translate(-50%,-50%) scale(1.05)};70%{opacity:1;transform:translate(-50%,-50%) scale(1)};100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+    @keyframes popupFadeIn{0%{opacity:1;transform:translate(-50%,-50%) scale(0.3)};50%{opacity:1;transform:translate(-50%,-50%) scale(1.2)};100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+    .wheel-and-btn{display:flex;flex-direction:column;align-items:center;gap:16px}
+    @media(max-width:880px){.wrap{flex-direction:column}.wheel-wrap{width:320px;height:320px}}
+  </style>
+</head>
+<body>
+      <video id="bgVideo" autoplay muted loop playsinline>
+        <source src="video 5.mp4" type="video/mp4">
+      </video>
+      <div class="bg-overlay"></div>
+  
+    <h1><span class="title-smart"><span class="accent">PERMAINAN KUIZ MENGENAL PASTI BENTUK IMBUHAN PERKATAAN</span> </span></h1>
+  <div class="wrap">
+    <div class="wheel-and-btn">
+      <div class="wheel-wrap">
+        <div class="pointer">▼</div>
+        <div id="wheel" class="wheel" aria-hidden="true"></div>
+        <div class="center">
+          <div id="currentAffix" style="font-size:16px;color:var(--accent);">--</div>
+          <div class="small"></div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button id="spinBtn">PUTARKAN</button>
+        <button id="exitBtn" class="exit">KELUAR</button>
+      </div>
+    </div>
+        <div class="card">
+          <div class="question" id="question">SILA PUTARKAN RODA</div>
+          <div class="small">Pilih imbuhan yang tepat bagi perkataan diatas</div>
+          <div class="options" id="options"></div>
+          <div class="scorebar" id="scorebar">Score: 0 / 10</div>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button id="submitBtn" class="submit-btn" style="flex:1;background:linear-gradient(135deg,#4caf50,#45a049);padding:10px;border:none;color:white;border-radius:8px;cursor:pointer;font-weight:700;font-size:14px;transition:all 0.2s" disabled>SEMAK SKOR ANDA 📤</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<script>
+// Data: affix -> array of examples [base, derived, type]
+const data = {
+  "ber-": [ ["jalan","berjalan","Awalan"], ["lari","berlari","Awalan"], ["main","bermain","Awalan"] ],
+  "ke-": [ ["dua","kedua","Awalan"], ["lima","kelima","Awalan"], ["tiga","ketiga","Awalan"] ],
+  "mem-": [ ["pukul","memukul","Awalan"], ["beli","membeli","Awalan"], ["pandu","memandu","Awalan"] ],
+  "men-...-kan": [ ["dengar","mendengarkan","Apitan"], ["jadi","menjadikan","Apitan"], ["beri","memberikan","Apitan"] ],
+  "meng-": [ ["angkat","mengangkat","Awalan"], ["gali","menggali","Awalan"], ["kemas","mengemas","Awalan" ] ],
+  "peng-": [ ["gali","penggali","Awalan"], ["ajar","pengajar","Awalan"], ["urus","pengurus","Awalan"] ],
+  "ter-": [ ["sebut","tersebut","Awalan"], ["lalu","terlalu","Awalan"], ["pukul","terpukul","Awalan"] ],
+  "di-": [ ["ambil","diambil","Awalan"], ["lihat","dilihat","Awalan"], ["beri","diberi","Awalan"] ],
+  "se-": [ ["kali","sekali","Awalan"], ["belas","sebelas","Awalan"], ["bentar","sebentar","Awalan"] ],
+  "ke-...-an": [ ["indah","keindahan","Apitan"], ["kuat","kekuatan","Apitan"], ["bersih","kebersihan","Apitan"] ],
+  "men-...-kan": [ ["jahit","menjahitkan","Apitan"], ["atur","mengaturkan","Apitan"] ],
+  "di-...-kan": [ ["pindah","dipindahkan","Apitan"], ["laksana","dilaksanakan","Apitan"] ],
+  "pe-...-an": [ ["beri","pemberian","Apitan"], ["lihat","penglihatan","Apitan"] ],
+  "per-...-an": [ ["laku","perlakuan","Apitan"], ["tanya","pertanyaan","Apitan"] ]
+};
+
+const affixes = Object.keys(data);
+// Build list of all derived words paired with their affixes
+const allWords = [];
+Object.entries(data).forEach(([aff, examples]) => {
+  examples.forEach(([base, derived, type]) => {
+    allWords.push({aff, base, derived, type});
+  });
+});
+
+const wheel = document.getElementById('wheel');
+const spinBtn = document.getElementById('spinBtn');
+const currentAffix = document.getElementById('currentAffix');
+const questionEl = document.getElementById('question');
+const optionsEl = document.getElementById('options');
+const scorebar = document.getElementById('scorebar');
+
+let isSpinning = false;
+let score = 0;
+let totalAsked = 0;
+let lastPick = null;
+const MAX_QUESTIONS = 10;
+
+// build wheel segments showing derived words (not affixes)
+function buildWheel(){
+  const segCount = allWords.length;
+  const angle = 360/segCount;
+  wheel.innerHTML = '';
+  for(let i=0;i<segCount;i++){
+    const a = i*angle;
+    const seg = document.createElement('div');
+    seg.className = 'segment s'+(i%30);
+    seg.style.transform = `rotate(${a}deg)`;
+    
+    const textDiv = document.createElement('div');
+    textDiv.className = 'segment-text';
+    textDiv.style.transform = `rotate(${90 - a}deg)`;
+    textDiv.innerText = allWords[i].derived;
+    
+    seg.appendChild(textDiv);
+    wheel.appendChild(seg);
+  }
+}
+
+function pickWordFromRotation(rot){
+  const segCount = allWords.length;
+  const angle = 360/segCount;
+  const normalized = (rot % 360 + 360) % 360;
+  const index = (segCount - Math.floor((normalized + angle/2)/angle)) % segCount;
+  return allWords[index];
+}
+
+function shuffleArray(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a}
+
+function showQuestionForWord(wordObj){
+  const {aff, base, derived, type} = wordObj;
+  currentAffix.innerText = type;
+  // Question shows ONLY the derived word, no hints about the affix
+  questionEl.innerHTML = `<div style="font-size:20px;color:#ff006e;margin-bottom:6px;font-family:monospace;font-weight:800">"${derived}"</div><div style="font-size:13px;color:#888">Apa imbuhan untuk kata ini?</div>`;
+  
+  // Options: show affixes only (not the correct answer directly)
+  // Pick 3 affixes including the correct one
+  const affixOptions = [aff];
+  const otherAffixes = affixes.filter(a => a !== aff);
+  while(affixOptions.length < 3 && otherAffixes.length > 0){
+    const idx = Math.floor(Math.random() * otherAffixes.length);
+    affixOptions.push(otherAffixes[idx]);
+    otherAffixes.splice(idx, 1);
+  }
+  shuffleArray(affixOptions);
+  
+  optionsEl.innerHTML = '';
+  affixOptions.forEach(affixOpt=>{
+    const d = document.createElement('div'); d.className='opt'; d.innerText = affixOpt; d.tabIndex=0;
+    d.addEventListener('click', ()=>{
+      handleAnswer(d, affixOpt, aff);
+    });
+    d.addEventListener('keydown', (e)=>{ if(e.key==='Enter') d.click(); });
+    optionsEl.appendChild(d);
+  });
+  lastPick = {aff, base, derived, type};
+}
+
+function handleAnswer(dom,opt,correct){
+  totalAsked++;
+  const isCorrect = opt===correct;
+  spinBtn.disabled = true;
+  spinBtn.style.opacity = '0.5';
+  spinBtn.style.cursor = 'not-allowed';
+  if(isCorrect){ 
+    dom.classList.add('correct'); 
+    score++; 
+    message('Betul!');
+  }
+  else{ 
+    dom.classList.add('wrong'); 
+    message('Salah — cuba lagi!');
+  }
+  // Update score display with question counter
+  scorebar.innerText=`Score: ${score} / ${totalAsked} / ${MAX_QUESTIONS}`;
+  // Show popup mark 300ms after answer click
+  setTimeout(()=>{
+    showPopupMark(isCorrect ? '✓' : '✗', isCorrect ? 'correct' : 'wrong');
+  }, 300);
+  // disable options
+  Array.from(optionsEl.children).forEach(ch=>ch.style.pointerEvents='none');
+  
+  // Check if max questions reached
+  if(totalAsked >= MAX_QUESTIONS){
+    setTimeout(()=>{
+      // Show submit button
+      document.getElementById('submitBtn').disabled = false;
+      document.getElementById('submitBtn').style.opacity = '1';
+      document.getElementById('submitBtn').style.cursor = 'pointer';
+      spinBtn.disabled = true;
+      spinBtn.style.opacity = '0.3';
+      questionEl.innerHTML = `<div style="font-size:18px;color:#4caf50;font-weight:bold;text-align:center">✅ Anda telah menjawab 10 soalan!</div>`;
+    }, 1500);
+    return;
+  }
+  
+  // after delay, auto-clear and re-enable spin button
+  setTimeout(()=>{
+    Array.from(optionsEl.children).forEach(ch=>{ ch.style.pointerEvents='auto'; ch.classList.remove('wrong'); ch.classList.remove('correct'); });
+    spinBtn.disabled = false;
+    spinBtn.style.opacity = '1';
+    spinBtn.style.cursor = 'pointer';
+  },1500);
+}
+
+function showPopupMark(mark, type){
+  // Remove any existing popup
+  const existing = document.querySelector('.popup-mark');
+  if(existing) existing.remove();
+  
+  const popup = document.createElement('div');
+  popup.className = `popup-mark ${type}`;
+  popup.innerText = mark;
+  document.body.appendChild(popup);
+  
+  // Remove after animation
+  setTimeout(()=>{ popup.remove(); }, 500);
+}
+
+function message(txt){
+  questionEl.insertAdjacentHTML('afterend', `<div id="msg" class="small">${txt}</div>`);
+  setTimeout(()=>{ const m=document.getElementById('msg'); if(m) m.remove(); },900);
+}
+
+// spin logic
+spinBtn.addEventListener('click', ()=>{
+  if(isSpinning || spinBtn.disabled) return;
+  isSpinning = true;
+  spinBtn.disabled = true;
+  // compute random rotation large + final offset to land on a random word segment
+  const segCount = allWords.length;
+  const extraSpins = Math.floor(Math.random()*3)+4; // 4..6 full spins
+  const randomSegment = Math.floor(Math.random()*segCount);
+  // compute final rotation so that chosen segment is under pointer
+  const finalDeg = extraSpins*360 + (360/segCount)*randomSegment + (Math.random()* (360/segCount));
+  wheel.style.transition = 'transform 4s cubic-bezier(.1,.75,.35,1)';
+  wheel.style.transform = `rotate(${finalDeg}deg)`;
+  // after transition
+  setTimeout(()=>{
+    const wordObj = pickWordFromRotation(finalDeg);
+    // Show derived-word popup briefly, then reveal the question/options
+    showDerivedPopup(wordObj.derived);
+    setTimeout(()=>{
+      showQuestionForWord(wordObj);
+      isSpinning = false;
+      spinBtn.disabled = false;
+    },800);
+  },4200);
+});
+
+// build wheel on load
+buildWheel();
+
+// Submit button behavior: show results
+const submitBtn = document.getElementById('submitBtn');
+if(submitBtn){
+  submitBtn.addEventListener('click', ()=>{
+    const percentage = Math.round((score / MAX_QUESTIONS) * 100);
+    let message = `🎉 Tahniah!\n\nJawapan yang Betul: ${score} / ${MAX_QUESTIONS}\nPeratus: ${percentage}%`;
+    if(percentage === 100) message += '\n\n⭐ Sempurna! Anda menguasai imbuhan!';
+    else if(percentage >= 80) message += '\n\n🌟 Sangat Baik!';
+    else if(percentage >= 60) message += '\n\n👍 Baik!';
+    else message += '\n\n📚 Teruskan Belajar!';
+    
+    alert(message);
+    // Reset or go back to index
+    if(confirm('Kembali ke halaman utama?')){
+      window.location.href = 'index.html';
+    } else {
+      location.reload();
+    }
+  });
+}
+
+// accessibility: allow Space to spin
+document.addEventListener('keydown', (e)=>{ if(e.code==='Space'){ e.preventDefault(); spinBtn.click(); } });
+
+// Exit button behavior: confirm then navigate back or to index
+const exitBtn = document.getElementById('exitBtn');
+if(exitBtn){
+  exitBtn.addEventListener('click', ()=>{
+    const leave = confirm('Keluar dari permainan?');
+    if(!leave) return;
+    if(document.referrer) history.back(); else window.location.href = 'index.html';
+  });
+}
+
+</script>
+
+<script>
+// Show a prominent derived-word popup after the wheel lands
+function showDerivedPopup(text){
+  // remove existing
+  const ex = document.querySelector('.popup-word'); if(ex) ex.remove();
+  const el = document.createElement('div');
+  el.className = 'popup-word';
+  el.innerText = text;
+  document.body.appendChild(el);
+  // remove after animation completes
+  setTimeout(()=>{ el.remove(); }, 1200);
+}
+</script>
+</body>
+</html>

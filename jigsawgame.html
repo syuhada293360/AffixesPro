@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imbuhan Jigsaw Game</title>
+
+<style>
+    body {
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        margin: 0;
+        min-height: 100vh;
+        overflow: hidden;
+    }
+
+    /* Background video style */
+    #bg-video {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    .container {
+        background: rgba(255,255,255,0.88);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        max-width: 750px;
+        width: 95%;
+        margin: auto;
+        margin-top: 40px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #ff6600;
+        font-size: 2.4em;
+        margin-top: 0;
+    }
+
+    /* Exit button */
+    .exit-btn{
+        background:#ff2e63;
+        padding:10px 22px;
+        border-radius:8px;
+        border:none;
+        color:white;
+        font-size:1em;
+        cursor:pointer;
+        margin-bottom:10px;
+    }
+    .exit-btn:hover{ background:#c90e42; }
+
+    .score{
+        text-align:center;
+        font-size:1.2em;
+        color:#000;
+        margin-bottom:10px;
+        font-weight:bold;
+    }
+
+    .feedback{
+        text-align: center;
+        font-size: 1.2em;
+        color: #007a3d;
+        min-height: 30px;
+        margin-bottom: 10px;
+        font-weight:bold;
+    }
+
+    .jigsaw-area {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .pieces{
+        display:flex;
+        gap:15px;
+        flex-wrap:wrap;
+        justify-content:center;
+        margin-bottom:10px;
+    }
+
+    /* Part pieces */
+    .piece{
+        background: #fff3cd;
+        border: 3px solid #ff9800;
+        border-radius: 10px;
+        padding: 15px 25px;
+        font-size: 1.3em;
+        color: #000;
+        cursor: grab;
+        font-weight: bold;
+    }
+    .piece.dragging{
+        background:#ff9800;
+        color:white;
+    }
+
+    /* Drop spaces */
+    .drop-zone{
+        background:#e1f5fe;
+        border:3px dashed #0288d1;
+        border-radius:10px;
+        min-width:120px;
+        min-height:50px;
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        font-size:1.3em;
+        color:#01579b;
+        font-weight:bold;
+    }
+
+    /* Combined result color */
+    .compound-result{
+        font-size:1.6em;
+        text-align:center;
+        margin-top:5px;
+        font-weight:bold;
+        color:#d32f2f; /* NEW COMBINATION COLOR */
+    }
+
+    button{
+        padding:10px 22px;
+        font-size:1em;
+        border:none;
+        border-radius:8px;
+        background:#43c6ac;
+        color:white;
+        cursor:pointer;
+        margin-top:10px;
+    }
+    button:hover{background:#2e8b8b;}
+
+</style>
+</head>
+
+<body>
+
+<!-- Background YouTube video -->
+<iframe id="bg-video" src="https://www.youtube.com/embed/4deaOgtZM9k?autoplay=1&mute=1&loop=1&playlist=4deaOgtZM9k&controls=0&modestbranding=1&showinfo=0" frameborder="0"></iframe>
+
+<div class="container">
+
+<button class="exit-btn" onclick="window.location.href='index.html'">Keluar</button>
+
+<h1>Imbuhan Jigsaw Game</h1>
+
+<div class="score">Skor: <span id="score">0</span> / <span id="total">0</span></div>
+<div class="feedback" id="feedback"></div>
+
+<div class="jigsaw-area">
+    <div class="pieces" id="pieces"></div>
+    <div>
+        <span class="drop-zone" id="drop1" ondrop="drop(event)" ondragover="allowDrop(event)"></span>
+        <span style="font-size:1.6em;font-weight:bold;color:#000;">+</span>
+        <span class="drop-zone" id="drop2" ondrop="drop(event)" ondragover="allowDrop(event)"></span>
+    </div>
+    <div class="compound-result" id="result"></div>
+
+    <button id="nextBtn">Seterusnya</button>
+</div>
+
+</div>
+
+<script>
+const compoundWords = [
+    { first: "ber", second: "jalan", compound: "berjalan" },
+    { first: "me", second: "lihat", compound: "melihat" },
+    { first: "pukul", second: "an", compound: "pukulan" },
+    { first: "jauh", second: "i", compound: "jauhi" },
+    { first: "laut", second: "an", compound: "lautan" },
+    { first: "ambil", second: "kan", compound: "ambilkan" }
+];
+
+let current = 0;
+let score = 0;
+document.getElementById('total').textContent = compoundWords.length;
+
+function shuffle(arr){
+    for(let i = arr.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function loadJigsaw(){
+    document.getElementById('drop1').textContent = '';
+    document.getElementById('drop2').textContent = '';
+    document.getElementById('result').textContent = '';
+    document.getElementById('feedback').textContent = '';
+    document.getElementById('nextBtn').disabled = true;
+
+    const pieces = [compoundWords[current].first, compoundWords[current].second];
+
+    let distractors = [];
+    while(distractors.length < 4){
+        const idx = Math.floor(Math.random() * compoundWords.length);
+        const candidate = [compoundWords[idx].first, compoundWords[idx].second];
+        candidate.forEach(c=>{
+            if(!pieces.includes(c) && !distractors.includes(c) && distractors.length < 4){
+                distractors.push(c);
+            }
+        });
+    }
+
+    const allPieces = shuffle([...pieces, ...distractors]);
+    const piecesDiv = document.getElementById('pieces');
+    piecesDiv.innerHTML = '';
+
+    allPieces.forEach(piece => {
+        const span = document.createElement('span');
+        span.className = 'piece';
+        span.textContent = piece;
+        span.draggable = true;
+        span.ondragstart = drag;
+        piecesDiv.appendChild(span);
+    });
+}
+
+function allowDrop(ev){ ev.preventDefault(); }
+
+function drag(ev){
+    ev.dataTransfer.setData("text", ev.target.textContent);
+    ev.target.classList.add('dragging');
+}
+
+function drop(ev){
+    ev.preventDefault();
+    const data = ev.dataTransfer.getData("text");
+    ev.target.textContent = data;
+    document.querySelectorAll('.piece').forEach(p => p.classList.remove('dragging'));
+    checkCompound();
+}
+
+function checkCompound(){
+    const drop1 = document.getElementById('drop1').textContent.trim();
+    const drop2 = document.getElementById('drop2').textContent.trim();
+    if(drop1 && drop2){
+        const expected = compoundWords[current];
+        const a = drop1 + drop2;
+        const b = drop2 + drop1;
+
+        if(a === expected.compound || b === expected.compound){
+            document.getElementById('result').textContent = "✅ " + expected.compound;
+            document.getElementById('feedback').textContent = "Bagus! Betul!";
+            score++;
+            document.getElementById('score').textContent = score;
+            document.getElementById('nextBtn').disabled = false;
+        } else {
+            document.getElementById('result').textContent = "❌ Salah, cuba lagi!";
+            document.getElementById('feedback').textContent = "Gabungan tidak betul.";
+        }
+    }
+}
+
+document.getElementById('nextBtn').onclick = function(){
+    current++;
+    if(current < compoundWords.length){
+        loadJigsaw();
+    } else {
+        document.querySelector('.jigsaw-area').innerHTML =
+        `<div class='compound-result'>Tahniah! Skor akhir: ${score} / ${compoundWords.length}</div>
+         <button onclick='location.reload()'>Main Semula</button>`;
+    }
+};
+
+loadJigsaw();
+</script>
+</body>
+</html>

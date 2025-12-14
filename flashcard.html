@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AffixesPro - Flashcard Game</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&family=Bungee&family=Poppins:wght@700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&display=swap" rel="stylesheet" />
+
+    <style>
+        :root {
+            --main-bg: linear-gradient(135deg, #240046 0%, #00FFF5 100%);
+            --accent: #00FFF5;
+            --accent2: #BC13FE;
+            --accent3: #240046;
+            --title-font: 'Bungee', cursive;
+            --body-font: 'Fredoka', Arial, sans-serif;
+            --subtopic-font: 'Abril Fatface', cursive;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--body-font);
+            background: var(--main-bg);
+            color: var(--accent3);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* HEADER */
+        .game-header {
+            text-align: center;
+            margin-bottom: 40px;
+            z-index: 10;
+        }
+
+        .game-header h1 {
+            font-family: var(--title-font);
+            font-size: 2.5em;
+            color: white;
+            text-shadow: 3px 3px 0 var(--accent2), 6px 6px 12px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .game-header p {
+            font-size: 1.1em;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+        }
+
+        /* SCORE AND PROGRESS */
+        .game-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(188, 19, 254, 0.3);
+            border: 2px solid var(--accent2);
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: var(--accent3);
+            font-weight: 600;
+            display: block;
+        }
+
+        .stat-value {
+            font-size: 1.8em;
+            color: var(--accent2);
+            font-weight: 700;
+            font-family: var(--title-font);
+        }
+
+        /* FLASHCARD CONTAINER */
+        .flashcard-wrapper {
+            perspective: 1000px;
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 30px;
+        }
+
+        .flashcard {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 248, 255, 0.96) 100%);
+            border: 3px solid var(--accent2);
+            border-radius: 30px;
+            padding: 50px 40px;
+            text-align: center;
+            cursor: pointer;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 15px 40px rgba(188, 19, 254, 0.25);
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-style: preserve-3d;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .flashcard::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 255, 245, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .flashcard:hover {
+            transform: scale(1.05) rotateY(5deg);
+            box-shadow: 0 20px 50px rgba(188, 19, 254, 0.4);
+        }
+
+        .flashcard.flipped {
+            background: linear-gradient(135deg, #FFE5B4 0%, #FFDAB9 100%);
+            border-color: var(--accent);
+        }
+
+        .flashcard-side {
+            position: relative;
+            z-index: 2;
+        }
+
+        .flashcard-label {
+            font-size: 0.85em;
+            color: var(--accent2);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .flashcard-icon {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            display: block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .flashcard-image {
+            font-size: 5em;
+            margin-bottom: 15px;
+            display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .flashcard-title {
+            font-family: var(--subtopic-font);
+            font-size: 2em;
+            color: var(--accent3);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .flashcard-content {
+            font-size: 1.2em;
+            color: #333;
+            line-height: 1.8;
+            font-family: var(--body-font);
+        }
+
+        .flashcard.flipped .flashcard-content {
+            color: var(--accent3);
+            font-weight: 600;
+        }
+
+        /* FLIP HINT */
+        .flip-hint {
+            font-size: 0.8em;
+            color: var(--accent2);
+            margin-top: 20px;
+            font-style: italic;
+            opacity: 0.7;
+        }
+
+        /* CONTROLS */
+        .game-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            font-size: 1em;
+            font-family: var(--body-font);
+            font-weight: 700;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent2) 0%, #9D00FF 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(188, 19, 254, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--accent) 0%, #00D9FF 100%);
+            color: var(--accent3);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0, 255, 245, 0.4);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* PROGRESS BAR */
+        .progress-container {
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 20px;
+        }
+
+        .progress-label {
+            font-size: 0.9em;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 100%);
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+
+        /* COMPLETION SCREEN */
+        .completion-screen {
+            display: none;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 30px;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(188, 19, 254, 0.3);
+            border: 3px solid var(--accent2);
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .completion-screen.active {
+            display: block;
+        }
+
+        .completion-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            animation: spin 0.6s ease-out;
+        }
+
+        @keyframes spin {
+            from { transform: scale(0) rotate(-180deg); }
+            to { transform: scale(1) rotate(0deg); }
+        }
+
+        .completion-screen h2 {
+            font-family: var(--subtopic-font);
+            font-size: 2.2em;
+            color: var(--accent2);
+            margin-bottom: 15px;
+        }
+
+        .completion-screen p {
+            font-size: 1.1em;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .score-display {
+            font-size: 1.5em;
+            color: var(--accent);
+            font-weight: 700;
+            margin: 20px 0;
+            font-family: var(--title-font);
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-family: var(--body-font);
+        }
+
+        .tab:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, var(--accent2) 0%, #9D00FF 100%);
+            border-color: var(--accent2);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .game-header h1 {
+                font-size: 1.8em;
+            }
+
+            .flashcard {
+                padding: 40px 25px;
+                min-height: 300px;
+            }
+
+            .flashcard-title {
+                font-size: 1.6em;
+            }
+
+            .flashcard-content {
+                font-size: 1.1em;
+            }
+
+            .game-stats {
+                gap: 20px;
+            }
+
+            .stat-box {
+                padding: 12px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <div class="game-header">
+        <h1>🎴 FLASHCARD IMBUHAN</h1>
+        <p>Ketuk kad untuk membalik dan pelajari imbuhan awalan dan akhiran!</p>
+    </div>
+
+    <!-- CATEGORY TABS -->
+    <div class="category-tabs">
+        <button class="tab active" onclick="selectCategory('awalan')">Awalan 🔤</button>
+        <button class="tab" onclick="selectCategory('akhiran')">Akhiran ✏️</button>
+        <button class="tab" onclick="selectCategory('semua')">Semua 🎯</button>
+    </div>
+
+    <!-- STATS -->
+    <div class="game-stats">
+        <div class="stat-box">
+            <span class="stat-label">Kad Semasa</span>
+            <span class="stat-value" id="currentCard">1</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-label">Jumlah Kad</span>
+            <span class="stat-value" id="totalCards">16</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-label">Skor</span>
+            <span class="stat-value" id="score">0</span>
+        </div>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-container">
+        <div class="progress-label">Kemajuan Pembelajaran</div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+    </div>
+
+    <!-- FLASHCARD -->
+    <div class="flashcard-wrapper">
+        <div class="flashcard" id="flashcard" onclick="flipCard()">
+            <div class="flashcard-side">
+                <span class="flashcard-label" id="cardLabel">Awalan</span>
+                <span class="flashcard-image" id="cardImage">📖</span>
+                <span class="flashcard-icon" id="cardIcon">🔤</span>
+                <div class="flashcard-title" id="cardTitle">me-</div>
+                <div class="flashcard-content" id="cardContent">Merupakan awalan aktif</div>
+                <div class="flip-hint">👉 Ketuk kad untuk melihat jawapan</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="game-controls">
+        <button class="btn btn-primary" onclick="previousCard()" id="prevBtn">← Sebelumnya</button>
+        <button class="btn btn-primary" onclick="nextCard()" id="nextBtn">Seterusnya →</button>
+        <button class="btn btn-secondary" onclick="shuffleCards()">🔀 Kacau</button>
+        <button class="btn btn-secondary" onclick="resetGame()">🔄 Mula Semula</button>
+    </div>
+
+    <!-- COMPLETION SCREEN -->
+    <div class="completion-screen" id="completionScreen">
+        <div class="completion-icon">🎉</div>
+        <h2>Tahniah!</h2>
+        <p>Anda telah menyelesaikan semua kad flashcard!</p>
+        <div class="score-display" id="finalScore">Skor: 16/16</div>
+        <p>Kerja yang sangat baik! Anda sudah faham imbuhan! 👏</p>
+        <button class="btn btn-primary" onclick="resetGame()" style="margin-top: 20px;">Mula Semula</button>
+    </div>
+
+    <script>
+        // FLASHCARD DATA WITH PICTURES
+        const flashcards = {
+            awalan: [
+                {
+                    front: { label: 'Awalan', icon: '🔤', image: '📖', title: 'me-', content: 'Merupakan awalan aktif' },
+                    back: { label: 'Jawapan', icon: '✅', image: '📖✍️📚', title: 'me-', content: 'Contoh: membaca, menulis, memukul' }
+                },
+                {
+                    front: { label: 'Awalan', icon: '🔤', image: '👁️', title: 'di-', content: 'Merupakan awalan pasif' },
+                    back: { label: 'Jawapan', icon: '✅', image: '👀📖✍️', title: 'di-', content: 'Contoh: dibaca, ditulis, dipukul' }
+                },
+                {
+                    front: { label: 'Awalan', icon: '🔤', image: '🦅', title: 'ter-', content: 'Bermakna sudah atau dapat' },
+                    back: { label: 'Jawapan', icon: '✅', image: '✈️💨🌙', title: 'ter-', content: 'Contoh: terbang, terjatuh, terlalu' }
+                },
+                {
+                    front: { label: 'Awalan', icon: '🔤', image: '👨‍🎓', title: 'pe-', content: 'Untuk membentuk kata nama' },
+                    back: { label: 'Jawapan', icon: '✅', image: '👨‍🎓👩‍⚕️🏃', title: 'pe-', content: 'Contoh: pelajar, peternak, pelari' }
+                },
+                {
+                    front: { label: 'Awalan', icon: '🔤', image: '📚', title: 'be-', content: 'Sering bermakna "mempunyai"' },
+                    back: { label: 'Jawapan', icon: '✅', image: '📕🔑💡', title: 'be-', content: 'Contoh: berbuku, berkunci, bercahaya' }
+                },
+                {
+                    front: { label: 'Awalan', icon: '🔤', image: '🏫', title: 'se-', content: 'Bermakna "sama" atau "setara"' },
+                    back: { label: 'Jawapan', icon: '✅', image: '🏫1️⃣👥', title: 'se-', content: 'Contoh: sekolah, sebelas, sekeluarga' }
+                },
+                {
+                    front: { label: 'Awalan', icon: '🔤', image: '3️⃣', title: 'ke-', content: 'Untuk membentuk bilangan ordinal' },
+                    back: { label: 'Jawapan', icon: '✅', image: '🥉🥈🥇', title: 'ke-', content: 'Contoh: ketiga, kesepuluh, keseratus' }
+                },
+                {
+                    front: { label: 'Awalan', icon: '🔤', image: '⏰', title: 'pra-', content: 'Bermakna "sebelum"' },
+                    back: { label: 'Jawapan', icon: '✅', image: '🕰️➡️📚', title: 'pra-', content: 'Contoh: pra-sejarah, pra-syarat' }
+                }
+            ],
+            akhiran: [
+                {
+                    front: { label: 'Akhiran', icon: '✏️', image: '🎁', title: '-kan', content: 'Membuat verba transitif' },
+                    back: { label: 'Jawapan', icon: '✅', image: '📖🎁📚', title: '-kan', content: 'Contoh: bacakan, bukakan, tolongkan' }
+                },
+                {
+                    front: { label: 'Akhiran', icon: '✏️', image: '🔄', title: '-i', content: 'Untuk verba berulang' },
+                    back: { label: 'Jawapan', icon: '✅', image: '🔁🔁🔁', title: '-i', content: 'Contoh: ambili, denari, tolongi' }
+                },
+                {
+                    front: { label: 'Akhiran', icon: '✏️', image: '⚡', title: '-lah', content: 'Partikel yang menekankan' },
+                    back: { label: 'Jawapan', icon: '✅', image: '⚡🎯💫', title: '-lah', content: 'Contoh: pergilah, datanglah, bersyukurlah' }
+                },
+                {
+                    front: { label: 'Akhiran', icon: '✏️', image: '👤', title: '-nya', content: 'Menunjukkan kepemilikan' },
+                    back: { label: 'Jawapan', icon: '✅', image: '👦📕🤝', title: '-nya', content: 'Contoh: bukunya, namanya, tangannya' }
+                },
+                {
+                    front: { label: 'Akhiran', icon: '✏️', image: '📝', title: '-an', content: 'Membentuk kata nama' },
+                    back: { label: 'Jawapan', icon: '✅', image: '📖✍️🎮', title: '-an', content: 'Contoh: bacaan, tulisan, mainan' }
+                },
+                {
+                    front: { label: 'Akhiran', icon: '✏️', image: '🎓', title: '-er', content: 'Dari bahasa Inggeris' },
+                    back: { label: 'Jawapan', icon: '✅', image: '👨‍🎓🏥🏃', title: '-er', content: 'Contoh: pelajar, dokter, pelari' }
+                },
+                {
+                    front: { label: 'Akhiran', icon: '✏️', image: '⭐', title: '-itas', content: 'Membentuk kata sifat abstrak' },
+                    back: { label: 'Jawapan', icon: '✅', image: '⭐✨🌟', title: '-itas', content: 'Contoh: kualitas, keindahan, aktivitas' }
+                },
+                {
+                    front: { label: 'Akhiran', icon: '✏️', image: '🚩', title: '-ism', content: 'Makna aliran atau paham' },
+                    back: { label: 'Jawapan', icon: '✅', image: '🚩💭🏛️', title: '-ism', content: 'Contoh: patriotism, nasionalisme' }
+                }
+            ]
+        };
+
+        let currentCategory = 'awalan';
+        let currentCards = [...flashcards.awalan];
+        let currentIndex = 0;
+        let isFlipped = false;
+        let score = 0;
+
+        function selectCategory(category) {
+            currentCategory = category;
+            currentIndex = 0;
+            isFlipped = false;
+            score = 0;
+
+            // Update tabs
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Set cards based on category
+            if (category === 'awalan') {
+                currentCards = [...flashcards.awalan];
+            } else if (category === 'akhiran') {
+                currentCards = [...flashcards.akhiran];
+            } else {
+                currentCards = [...flashcards.awalan, ...flashcards.akhiran];
+            }
+
+            updateCard();
+            updateStats();
+            document.getElementById('completionScreen').classList.remove('active');
+            document.getElementById('flashcard').classList.remove('flipped');
+        }
+
+        function flipCard() {
+            isFlipped = !isFlipped;
+            const flashcard = document.getElementById('flashcard');
+            const cardLabel = document.getElementById('cardLabel');
+            const cardIcon = document.getElementById('cardIcon');
+            const cardImage = document.getElementById('cardImage');
+            const cardTitle = document.getElementById('cardTitle');
+            const cardContent = document.getElementById('cardContent');
+            const flipHint = document.querySelector('.flip-hint');
+
+            flashcard.classList.toggle('flipped');
+
+            if (isFlipped) {
+                const backData = currentCards[currentIndex].back;
+                cardLabel.textContent = backData.label;
+                cardIcon.textContent = backData.icon;
+                cardImage.textContent = backData.image;
+                cardTitle.textContent = backData.title;
+                cardContent.textContent = backData.content;
+                flipHint.textContent = '👉 Ketuk kad lagi untuk kembali';
+                score++;
+            } else {
+                const frontData = currentCards[currentIndex].front;
+                cardLabel.textContent = frontData.label;
+                cardIcon.textContent = frontData.icon;
+                cardImage.textContent = frontData.image;
+                cardTitle.textContent = frontData.title;
+                cardContent.textContent = frontData.content;
+                flipHint.textContent = '👉 Ketuk kad untuk melihat jawapan';
+            }
+
+            updateStats();
+        }
+
+        function nextCard() {
+            if (currentIndex < currentCards.length - 1) {
+                currentIndex++;
+                isFlipped = false;
+                updateCard();
+            } else {
+                showCompletion();
+            }
+        }
+
+        function previousCard() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                isFlipped = false;
+                updateCard();
+            }
+        }
+
+        function updateCard() {
+            const frontData = currentCards[currentIndex].front;
+            const flashcard = document.getElementById('flashcard');
+            const cardLabel = document.getElementById('cardLabel');
+            const cardIcon = document.getElementById('cardIcon');
+            const cardImage = document.getElementById('cardImage');
+            const cardTitle = document.getElementById('cardTitle');
+            const cardContent = document.getElementById('cardContent');
+
+            cardLabel.textContent = frontData.label;
+            cardIcon.textContent = frontData.icon;
+            cardImage.textContent = frontData.image;
+            cardTitle.textContent = frontData.title;
+            cardContent.textContent = frontData.content;
+
+            flashcard.classList.remove('flipped');
+            updateStats();
+        }
+
+        function updateStats() {
+            document.getElementById('currentCard').textContent = currentIndex + 1;
+            document.getElementById('totalCards').textContent = currentCards.length;
+            document.getElementById('score').textContent = score;
+
+            const progress = ((currentIndex + 1) / currentCards.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+
+            document.getElementById('prevBtn').disabled = currentIndex === 0;
+            document.getElementById('nextBtn').disabled = currentIndex === currentCards.length - 1;
+        }
+
+        function shuffleCards() {
+            for (let i = currentCards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [currentCards[i], currentCards[j]] = [currentCards[j], currentCards[i]];
+            }
+            currentIndex = 0;
+            isFlipped = false;
+            updateCard();
+        }
+
+        function resetGame() {
+            currentIndex = 0;
+            isFlipped = false;
+            score = 0;
+            document.getElementById('completionScreen').classList.remove('active');
+            updateCard();
+        }
+
+        function showCompletion() {
+            const completionScreen = document.getElementById('completionScreen');
+            document.getElementById('finalScore').textContent = `Skor: ${score}/${currentCards.length}`;
+            completionScreen.classList.add('active');
+            setTimeout(() => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 500);
+        }
+
+        // Initialize
+        updateStats();
+    </script>
+</body>
+</html>
